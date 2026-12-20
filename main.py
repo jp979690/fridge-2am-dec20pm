@@ -1,18 +1,31 @@
 #!/usr/bin/env python3
-"""One line: a refrigerator complains about the 2 AM stare-and-close ritual."""
-import os
+"""Emit the refrigerator's 2 AM complaint to /output/entry.txt."""
+from pathlib import Path
 
-TEXT = 'Oh, sure, open me at 2 AM, stare for a full minute, then close me like the leftover rice personally disappointed you.'
+COMPLAINT = (
+    "Oh, sure, open me at 2 AM, stare for a full minute, then close me "
+    "like the leftover rice personally disappointed you."
+)
+LIMIT = 139
 
-# The gate allows at most 139 characters including the final newline.
-assert len(TEXT) + 1 <= 139
-assert "\n" not in TEXT
+
+def entry_text() -> str:
+    """Validate the one-liner and return it with a trailing newline.
+
+    The judge reads exactly this file, so the fridge gets its say with
+    no explanation wrapped around it.
+    """
+    if "\n" in COMPLAINT:
+        raise ValueError("a grumble this short still has to fit one line")
+    if len(COMPLAINT) + 1 > LIMIT:
+        raise ValueError("the complaint runs past the character gate")
+    return COMPLAINT + "\n"
 
 
-def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
-        handle.write(TEXT + "\n")
+def main() -> None:
+    target = Path("/output/entry.txt")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(entry_text(), encoding="utf-8")
 
 
 if __name__ == "__main__":
