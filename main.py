@@ -4,6 +4,7 @@ import os
 
 TEXT = 'Oh, sure, open me at 2 AM, stare for a full minute, then close me like the leftover rice personally disappointed you.'
 
+# The gate allows at most 139 characters including the final newline.
 assert len(TEXT) + 1 <= 139
 assert "\n" not in TEXT
 
